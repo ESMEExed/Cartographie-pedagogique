@@ -54,8 +54,8 @@ section{padding:64px 0 8px;scroll-margin-top:60px}
 .legend i.E{background:var(--bleu)}.legend i.P{border-style:dashed;border-color:var(--violet)}
 /* matrix */
 .matrix{display:grid;grid-template-columns:210px repeat(4,minmax(0,1fr));gap:10px}
-.mh{background:var(--violet);color:#fff;font-weight:700;border-radius:12px;padding:12px 14px;font-size:14px}
-.mh small{display:block;font-weight:400;color:var(--rose);font-size:12px}
+.mh-sp{margin-top:18px}.matrix>.mh-sp:first-child{margin-top:0}.mh{background:var(--violet);color:#fff;font-weight:700;border-radius:12px;padding:12px 14px;font-size:14px}
+.mh-sp:not(:first-child)~.mh{}.mh small{display:block;font-weight:400;color:var(--rose);font-size:12px}
 .bl{background:var(--bleu);color:#fff;border-radius:14px;padding:16px}
 .bl b{display:block;font-size:17px;line-height:1.2}
 .bl span{display:block;font-size:13px;color:#C9D3EA;margin-top:6px}
@@ -246,8 +246,8 @@ const chip = x => x?`<button type="button" class="chip ${x.s}${x.b===5?' cy':''}
 const ia=F.filter(x=>x.b<5), cy=F.filter(x=>x.b===5);
 document.getElementById("figs").innerHTML=[[F.length,"formations"],[fmt(sum(F))+" j","au total"],[ia.length,"en IA"],[cy.length,"en cybersécurité"],[F.filter(x=>x.s==="E").length,"déjà au catalogue"],[F.filter(x=>x.s!=="E").length,"nouvelles formations"]].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join("");
 /* matrix */
-let m='<div></div>'+[1,2,3,4].map(n=>`<div class="mh">${NIV[n][0]}<small>${NIV[n][1]}</small></div>`).join("");
-[1,2,3,4].forEach(b=>{const xs=F.filter(x=>x.b===b);
+const HDR='<div class="mh-sp"></div>'+[1,2,3,4].map(n=>`<div class="mh">${NIV[n][0]}<small>${NIV[n][1]}</small></div>`).join("");let m="";
+[1,2,3,4].forEach(b=>{const xs=F.filter(x=>x.b===b);m+=(b===3?'<div class="mh-sp"></div><div class="mh" style="grid-column:2 / 6">Niveau 2<small>Pratiquer · une formation par fonction</small></div>':HDR);
   m+=`<div class="bl"><b>${BLOCS[b][0]}</b><span>${BLOCS[b][1]}</span><div class="n">${xs.length} formations · ${fmt(sum(xs))} j</div></div>`;
   if(b===3){m+=`<div class="cell span4">${xs.map(chip).join("")}</div>`;return;}
   [1,2,3,4].forEach(n=>{const c=xs.filter(x=>x.n===n);m+=`<div class="cell">${c.length?c.map(chip).join(""):'<span class="empty">—</span>'}</div>`;});
